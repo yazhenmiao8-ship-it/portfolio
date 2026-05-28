@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Miao Yazhen - Portfolio Slides</title>
+    <style>
+        /* ================= 全局 Ins 风高级极简主义样式 ================= */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+            background-color: #f5f5f7;
+            color: #1d1d1f;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        /* 幻灯片单页标准尺寸（16:9 比例高精打印） */
+        .slide {
+            width: 297mm;
+            height: 167mm;
+            background: #ffffff;
+            padding: 14mm 18mm;
+            position: relative;
+            overflow: hidden;
+            page-break-after: always;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            margin: 30px auto; 
+            border-radius: 4px;
+        }
+
+        @media print {
+            body { background: #fff; }
+            .slide { margin: 0; box-shadow: none; page-break-after: always; border-radius: 0; }
+        }
+
+        /* 标准化高级页脚 */
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-top: 1px solid #f0f0f2;
+            padding-top: 4mm;
+            font-size: 10px;
+            color: #86868b;
+        }
+        .footer-left strong { color: #1d1d1f; font-weight: 600; }
+        .footer-right { text-align: right; line-height: 1.4; }
+
+        /* ================= Slide 1: 封面高定特定样式 ================= */
+        .cover-slide {
+            background-image: linear-gradient(to right, rgba(255,255,255,0.98) 40%, rgba(255,255,255,0.85) 65%, rgba(255,255,255,0) 100%), url('海报最终.png');
+            background-size: cover;
+            background-position: right center;
+        }
+        .cover-content {
+            margin-top: 22mm;
+            max-width: 650px;
+        }
+        .cover-brand-line {
+            display: inline-block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #007aff;
+            font-weight: 700;
+            margin-bottom: 4mm;
+        }
+        .cover-title {
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1.1;
+            color: #000000;
+            margin-bottom: 5mm;
+        }
+        .cover-subtitle {
+            font-size: 16px;
+            font-weight: 400;
+            color: #515154;
+            padding-left: 12px;
+            position: relative;
+        }
+        .cover-subtitle::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 2px;
+            bottom: 2px;
+            width: 2.5px;
+            background: #000;
+        }
+
+        /* ================= 通用高级排版组件 ================= */
+        .section-title {
+            font-size: 26px;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 6mm;
+            letter-spacing: -0.5px;
+        }
+        .bio-lead {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #333336;
+            margin-bottom: 6mm;
+            background: #fbfbfd;
+            padding: 4mm 6mm;
+            border-radius: 10px;
+            border: 1px solid #f0f0f2;
+        }
+        .bio-lead p + p { margin-top: 2.5mm; font-weight: 500; color: #1d1d1f; }
+        
+        /* 能力模型三列卡片 */
+        .pillars-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6mm;
+        }
+        .pillar-card {
+            background: #ffffff;
+            border: 1px solid #e5e5e7;
+            border-radius: 10px;
+            padding: 6mm;
+            transition: all 0.3s ease;
+        }
+        .pillar-card h3 {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            margin-bottom: 3.5mm;
+            color: #000;
+            display: flex;
+            align-items: center;
+        }
+        .pillar-card h3::before {
+            content: '';
+            display: inline-block;
+            width: 5px;
+            height: 5px;
+            background: #007aff;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        .pillar-desc {
+            font-size: 11.5px;
+            line-height: 1.6;
+            color: #515154;
+        }
+        .pillar-desc .zh { color: #86868b; margin-top: 2.5mm; font-size: 11px; line-height: 1.5; }
+
+        /* 不对称案例双栏布局 */
+        .case-layout {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 8mm;
+            align-items: start;
+        }
+        .case-sidebar h4 {
+            font-size: 12px;
+            color: #86868b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 2mm;
+        }
+        .case-concept {
+            font-size: 11.5px;
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 6mm;
+        }
+        
+        /* 侧边栏硬核黑卡数据块 */
+        .stats-block {
+            background: #1d1d1f;
+            color: #fff;
+            padding: 5mm;
+            border-radius: 10px;
+        }
+        .stat-item { margin-bottom: 4mm; border-bottom: 1px solid #333; padding-bottom: 3mm; }
+        .stat-item:last-child { margin-bottom: 0; border-bottom: none; padding-bottom: 0; }
+        .stat-num { 
+            font-size: 26px; 
+            font-weight: 700; 
+            font-family: "SF Pro Display", -apple-system, sans-serif; 
+            line-height: 1;
+            background: linear-gradient(180deg, #ffffff 0%, #dddddd 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .stat-label { font-size: 9px; color: #86868b; margin-top: 2px; font-weight: 500; letter-spacing: 0.2px; }
+
+        /* ================= 网格与卡片高级系统 ================= */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4mm;
+        }
+        .grid-container.triple { grid-template-columns: repeat(3, 1fr); }
+        .grid-container.penta { grid-template-columns: repeat(5, 1fr); }
+        
+        .grid-card {
+            background: #fbfbfd;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #e5e5e7;
+            display: flex;
+            flex-direction: column;
+        }
+        .image-container {
+            width: 100%;
+            height: 72mm;
+            background: #f5f5f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 0 0 0.5px rgba(0,0,0,0.05);
+        }
+        .image-container.split-two {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1px;
+            background: #e5e5e7;
+        }
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* 针对横图比例的自适应微调（用于Slide 5侧边小图和Slide 6大片网格） */
+        .grid-container.penta .image-container { height: 78mm; }
+        .sidebar-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5mm;
+        }
+        .sidebar-post-item {
+            display: grid;
+            grid-template-columns: 45px 1fr;
+            gap: 3mm;
+            background: #fbfbfd;
+            border: 1px solid #e5e5e7;
+            padding: 2.5mm;
+            border-radius: 8px;
+            align-items: center;
+        }
+        .sidebar-post-img { width: 45px; height: 45px; border-radius: 4px; object-fit: cover; background: #eee; }
+        .sidebar-post-info { display: flex; flex-direction: column; justify-content: center; }
+        .sidebar-post-title { font-size: 10px; font-weight: 700; color: #1d1d1f; line-height: 1.2; }
+        .sidebar-post-data { font-size: 9px; color: #007aff; font-weight: 600; margin-top: 1px; }
+
+        /* 卡片文字区微元 */
+        .card-meta {
+            padding: 3.5mm 4mm;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .card-tag {
+            display: inline-block;
+            font-size: 8.5px;
+            font-weight: 700;
+            color: #007aff;
+            background: rgba(0,122,255,0.06);
+            padding: 0.8px 5px;
+            border-radius: 4px;
+            width: fit-content;
+            margin-bottom: 2mm;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        .card-title-en { font-size: 11px; font-weight: 600; line-height: 1.4; color: #1d1d1f; }
+        .card-title-zh { font-size: 10px; line-height: 1.4; color: #86868b; margin-top: 1.5mm; }
+
+        /* ================= Slide 7: 纯净金句留白页特定样式 ================= */
+        .thinking-layout {
+            max-width: 800px;
+            margin: 18mm auto 0 auto;
+        }
+        .quote-block {
+            position: relative;
+            margin-bottom: 10mm;
+            padding-left: 8mm;
+        }
+        .quote-block::before {
+            content: "“";
+            position: absolute;
+            left: -4px;
+            top: -10px;
+            font-size: 45px;
+            color: #007aff;
+            font-family: Georgia, serif;
+            opacity: 0.3;
+        }
+        .quote-en {
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 1.6;
+            color: #1d1d1f;
+            letter-spacing: -0.2px;
+            margin-bottom: 4mm;
+        }
+        .quote-zh {
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 1.7;
+            color: #515154;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= SLIDE 1: COVER (升级精修品牌签名版) ================= -->
+    <div class="slide cover-slide">
+        <div class="cover-content">
+            <span class="cover-brand-line">Miao Yazhen // Portfolio</span>
+            <h1 class="cover-title">Global Growth &<br>Product Marketing</h1>
+            <p class="cover-subtitle">Overseas Operations & Creative Content Strategy</p>
+        </div>
+        <div class="footer">
+            <div class="footer-left">
+                <strong>Designer:</strong> Miao Yazhen (缪雅臻) | UIBE Master of English Business Interpretation
+            </div>
+            <div class="footer-right">
+                <strong>Core Expertise:</strong> AIGC Co-Creation / KOL Marketing & Growth<br>
+                miao_ouo@126.com | +86 19858875233
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= SLIDE 2: CAPABILITIES ================= -->
+    <div class="slide">
+        <div>
+            <h2 class="section-title">About Me & Core Capabilities</h2>
+            <div class="bio-lead">
+                <p>An internet-savvy marketer blending professional interpretation training with industrial AIGC growth marketing. Specialized in driving cross-border digital campaigns with zero sterile-look.</p>
+                <p>具备敏锐网感的整合营销人。将高水准跨文化沟通与出海 AIGC 操盘实操相结合，打造拒绝机器感的本地化爆款工作流。</p>
+            </div>
+            
+            <div class="pillars-container">
+                <div class="pillar-card">
+                    <h3>AIGC Content Execution</h3>
+                    <div class="pillar-desc">
+                        Utilized toolsets (RoboNeo Agent Teams, Seedance) to produce cinematic AI videos with character consistency and natural lighting.
+                        <div class="zh">深度参与 RoboNeo Agent Teams、Seedance 等工具的内测与日常产出，协助输出高光影质感、角色连贯的去机器感短视频。</div>
+                    </div>
+                </div>
+                <div class="pillar-card">
+                    <h3>KOL Co-Creation</h3>
+                    <div class="pillar-desc">
+                        Facilitated global creator recruitment and briefed storytelling-based "Creative Narratives" to replace rigid ads.
+                        <div class="zh">负责全球创作者招募与全周期对接，引导达人围绕“创意叙事”与“品牌样片”进行高网感创作，拒绝传统硬广。</div>
+                    </div>
+                </div>
+                <div class="pillar-card">
+                    <h3>Data-Driven Optimization</h3>
+                    <div class="pillar-desc">
+                        Analyzed week-over-week DAU and revenue trends to support official social media content optimization.
+                        <div class="zh">定期复盘核心业务指标的周环比数据（如 DAU、营收等），通过底层增长漏斗分析，为官方社媒物料的策略迭代提供数据支撑。</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <div class="footer-left"><strong>Miao Yazhen</strong> | Portfolio Slides</div>
+            <div class="footer-right">01 // Core Competency</div>
+        </div>
+    </div>
+
+    <!-- ================= SLIDE 3: VIRAL CASE ================= -->
+    <div class="slide">
+        <div>
+            <h2 class="section-title">Viral Case Study: Global Creator Campaign</h2>
+            <div class="case-layout">
+                <div class="case-sidebar">
+                    <h4>Core Concept</h4>
+                    <div class="case-concept">
+                        Stripped away corporate jargon. Combined high-impact hooks with abstract storytelling to trigger viral intrigue.<br>
+                        <span style="color:#86868b; margin-top:4px; display:block; font-size:10.5px;">彻底剥离生硬讲解。采用顶级“钩子文案”搭配趣味叙事，引爆全球猎奇追更。</span>
+                    </div>
+                    <div class="stats-block">
+                        <div class="stat-item">
+                            <div class="stat-num">29.88M</div>
+                            <div class="stat-label">ORGANIC VIEWS / 原生播放</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-num">519K+</div>
+                            <div class="stat-label">TOTAL LIKES / 点赞总数</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-num">5,248</div>
+                            <div class="stat-label">COMMENTS / 真实评论</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-container">
+                    <div class="grid-card">
+                        <div class="image-container split-two">
+                            <img src="爆款帖文1.1.jpg" alt="Post 1.1">
+                            <img src="爆款帖文1.2.jpeg" alt="Post 1.2">
+                        </div>
+                        <div class="card-meta">
+                            <div>
+                                <div class="card-tag">Case 01 · Mega Viral</div>
+                                <div class="card-title-en">"Nobody asked if it was safe." Red Bull Truck Narrative.</div>
+                                <div class="card-title-zh">红牛货车泄漏事件荒诞创意叙事。</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid-card">
+                        <div class="image-container">
+                            <img src="爆款帖文2.jpg" alt="Post 2">
+                        </div>
+                        <div class="card-meta">
+                            <div>
+                                <div class="card-tag">Case 02 · Feature Spec</div>
+                                <div class="card-title-en">Multi-Agent feature workflow for LatAm growth.</div>
+                                <div class="card-title-zh">多智能体协同工作流展示，拉美大盘核心引擎。</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid-card">
+                        <div class="image-container">
+                            <img src="爆款帖文3.jpg" alt="Post 3">
+                        </div>
+                        <div class="card-meta">
+                            <div>
+                                <div class="card-tag">Case 03 · Meme Concept</div>
+                                <div class="card-title-en">Fruit-themed abstract concept for viral looping.</div>
+                                <div class="card-title-zh">水果主题“抽象荒诞”叙事，引发裂变。</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid-card">
+                        <div class="image-container">
+                            <img src="爆款帖文4.jpg" alt="Post 4">
+                        </div>
+                        <div class="card-meta">
+                            <div>
+                                <div class="card-tag">Case 04 · Quality Demo</div>
+                                <div class="card-title-en">Showcasing professional lighting & consistency.</div>
+                                <div class="card-title-zh">展现专业级光影品相与角色连贯性设定。</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <div class="footer-left"><strong>Miao Yazhen</strong> | Portfolio Slides</div>
+            <div class="footer-right">02 // Campaign Review</div>
+        </div>
+    </div>
+
+    <!-- ================= SLIDE 4: CREATOR PLAN ================= -->
+    <div class="slide">
+        <div>
+            <h2 class="section-title">RoboNeo Global Creator Plan & Community Growth</h2>
+            <div class="case-layout">
+                <div class="case-sidebar">
+                    <h4>Execution Focus</h4>
+                    <div class="case-concept">
+                        Co-launched the Discord & X recruitment program, onboarding global AI creators to enrich the ecosystem.<br>
+                        <span style="color:#86868b; margin-top:4px; display:block; font-size:10.5px;">协同推进全球创作者招募，沉淀高活跃度玩家圈层，全方位充实社区优质生态。</span>
+                    </div>
+                    <div class="stats-block" style="background: #007aff;">
+                        <div class="stat-item" style="border-bottom-color: rgba(255,255,255,0.2);">
+                            <div class="stat-num" style="background:none; -webkit-text-fill-color:initial; color:#fff;">3,000+</div>
+                            <div class="stat-label" style="color: #d1e6ff;">TOTAL MEMBERS / 社区总人数</div>
+                        </div>
+                        <div class="stat-item" style="border-bottom-color: rgba(255,255,255,0.2);">
+                            <div class="stat-num" style="background:none; -webkit-text-fill-color:initial; color:#fff;">+1,000+</div>
+                            <div class="stat-label" style="color: #d1e6ff;">NET GROWTH / 净增长规模</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-num" style="background:none; -webkit-text-fill-color:initial; color:#fff;">100%</div>
+                            <div class="stat-label" style="color: #d1e6ff;">ORGANIC INTERACTION / 纯原生互动</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-container triple">
+                    <div class="grid-card">
+                        <div class="image-container">
+                            <img src="招募海报.png" alt="Recruitment Campaign">
+                        </div>
+                        <div class="card-meta">
+                            <div>
+                                <div class="card-tag">Phase 01 · Recruitment</div>
+                                <div class="card-title-en">Program Brief & promotional visuals for precise targeting.</div>
+                                <div class="card-title-zh">起草招募 Brief 并输出社媒海报，精准筛选首批创作者。</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid-card">
+                        <div class="image-container">
+                            <img src="社区增长.png" alt="Community Growth">
+                        </div>
+                        <div class="card-meta">
+                            <div>
+                                <div class="card-tag">Phase 02 · Community</div>
+                                <div class="card-title-en">Scaled Discord to 3K+ members with 1K+ net growth.</div>
+                                <div class="card-title-zh">推进社区裂变，实现千人净增，总人数突入 3,000 关口。</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid-card">
+                        <div class="image-container">
+                            <img src="达人发帖.png" alt="Creator Partnership">
+                        </div>
+                        <div class="card-meta">
+                            <div>
+                                <div class="card-tag">Phase 03 · Engagement</div>
+                                <div class="card-title-en">Tracked creator postings to ensure brand exposure.</div>
+                                <div class="card-title-zh">跟踪并复盘合作达人发帖表现，维护高粘性内容矩阵。</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <div class="footer-left"><strong>Miao Yazhen</strong> | Portfolio Slides</div>
+            <div class="footer-right">03 // Creator Ecosystem</div>
+        </div>
+    </div>
+
+    <!-- ================= SLIDE 5: X GLOBAL OPERATIONS (大图加侧边瀑布流) ================= -->
+    <div class="slide">
+        <div>
+            <h2 class="section-title">X (Twitter) Global Handle Operations</h2>
+            <div class="case-layout" style="grid-template-columns: 1fr 300px; gap: 6mm;">
+                <!-- 左侧大图区 -->
+                <div class="grid-card" style="height: 112mm;">
+                    <div class="image-container" style="height: 82mm; background: #ffffff;">
+                        <img src="X数据.png" alt="X Analytics Dashboard" style="object-fit: contain; width: 96%; height: 96%;">
+                    </div>
+                    <div class="card-meta" style="flex-direction: row; align-items: center; background: #fbfbfd; padding: 3mm 5mm;">
+                        <div style="display:flex; gap: 8mm;">
+                            <div>
+                                <span class="card-tag">Impressions</span>
+                                <div style="font-size: 18px; font-weight:700; color:#007aff;">52.3K <span style="font-size:11px; color:#34c759;">↑ 121%</span></div>
+                            </div>
+                            <div>
+                                <span class="card-tag">Engagement Rate</span>
+                                <div style="font-size: 18px; font-weight:700; color:#1d1d1f;">2.8% <span style="font-size:11px; color:#34c759;">↑ 55%</span></div>
+                            </div>
+                            <div>
+                                <span class="card-tag">Bookmarks</span>
+                                <div style="font-size: 18px; font-weight:700; color:#1d1d1f;">290 <span style="font-size:11px; color:#34c759;">↑ 900%</span></div>
+                            </div>
+                        </div>
+                        <div style="font-size: 10px; color:#86868b; text-align:right; max-width: 200px;">
+                            MoM optimization driving massive explosive long-tail saving behaviors.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右侧 5 帖精简瀑布流 -->
+                <div class="sidebar-grid">
+                    <h4 style="font-size: 11px; color:#86868b; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:1px;">Top Performing Posts</h4>
+                    
+                    <div class="sidebar-post-item">
+                        <img src="post1.jpg" class="sidebar-post-img" alt="Post 1">
+                        <div class="sidebar-post-info">
+                            <div class="sidebar-post-title">Post 01 | Feature Launch</div>
+                            <div class="sidebar-post-data">1.8K Imp · 24 Likes</div>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-post-item">
+                        <img src="post2.jpg" class="sidebar-post-img" alt="Post 2">
+                        <div class="sidebar-post-info">
+                            <div class="sidebar-post-title">Post 02 | AI Presenter</div>
+                            <div class="sidebar-post-data">3.7K Imp · 17 Likes</div>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-post-item">
+                        <img src="post3.jpg" class="sidebar-post-img" alt="Post 3">
+                        <div class="sidebar-post-info">
+                            <div class="sidebar-post-title">Post 03 | Global Creator Program</div>
+                            <div class="sidebar-post-data" style="color:#34c759;">16K Imp · 233 Likes (Viral)</div>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-post-item">
+                        <img src="post4.jpg" class="sidebar-post-img" alt="Post 4">
+                        <div class="sidebar-post-info">
+                            <div class="sidebar-post-title">Post 04 | "Abstract" Meme Cook</div>
+                            <div class="sidebar-post-data">2.2K Imp · 7 Likes</div>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-post-item">
+                        <img src="post5.jpg" class="sidebar-post-img" alt="Post 5">
+                        <div class="sidebar-post-info">
+                            <div class="sidebar-post-title">Post 05 | World Cup Hijacking</div>
+                            <div class="sidebar-post-data">3K Imp · 44 Likes</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <div class="footer-left"><strong>Miao Yazhen</strong> | Portfolio Slides</div>
+            <div class="footer-right">04 // Social Growth Analytics</div>
+        </div>
+    </div>
+
+    <!-- ================= SLIDE 6: AI CREATIVE WORKS (5列胶片画廊) ================= -->
+    <div class="slide">
+        <div>
+            <h2 class="section-title">Personal AIGC Creative Gallery</h2>
+            <div class="grid-container penta">
+                <!-- 作品 1 -->
+                <div class="grid-card">
+                    <div class="image-container">
+                        <img src="ai作品1.jpg" alt="Y2K Cover">
+                    </div>
+                    <div class="card-meta">
+                        <div>
+                            <div class="card-tag">Ins Trend</div>
+                            <div class="card-title-en">Y2K Retro Energy</div>
+                            <div class="card-title-zh">千禧年复古高张力拼贴美学封面。</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 作品 2 -->
+                <div class="grid-card">
+                    <div class="image-container">
+                        <img src="ai作品2.jpg" alt="Coke Brand Spec">
+                    </div>
+                    <div class="card-meta">
+                        <div>
+                            <div class="card-tag">Brand Spec</div>
+                            <div class="card-title-en">Coca-Cola Carnivals</div>
+                            <div class="card-title-zh">拟人化瓶身摇滚狂欢大片级全景。</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 作品 3 -->
+                <div class="grid-card">
+                    <div class="image-container">
+                        <img src="ai作品3 ugc.jpg" alt="Beauty Portrait">
+                    </div>
+                    <div class="card-meta">
+                        <div>
+                            <div class="card-tag">Ins Trend</div>
+                            <div class="card-title-en">Beauty Close-Up</div>
+                            <div class="card-title-zh">专业级光影面部质感，极致去机器感。</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 作品 4 -->
+                <div class="grid-card">
+                    <div class="image-container">
+                        <img src="ai作品4.jpg" alt="World Cup Vlog">
+                    </div>
+                    <div class="card-meta">
+                        <div>
+                            <div class="card-tag">Hot Trend</div>
+                            <div class="card-title-en">World Cup Vlog POV</div>
+                            <div class="card-title-zh">2026世界杯现场第一视角UGC流。</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 作品 5 -->
+                <div class="grid-card">
+                    <div class="image-container">
+                        <img src="ai作品5.jpg" alt="F1 Paddock Spec">
+                    </div>
+                    <div class="card-meta">
+                        <div>
+                            <div class="card-tag">Hot Trend</div>
+                            <div class="card-title-en">F1 Paddock Analytics</div>
+                            <div class="card-title-zh">车队中心全息交互科技美学样片。</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <div class="footer-left"><strong>Miao Yazhen</strong> | Portfolio Slides</div>
+            <div class="footer-right">05 // Creative Works</div>
+        </div>
+    </div>
+
+    <!-- ================= SLIDE 7: CONTENT THINKING (克制金句留白页) ================= -->
+    <div class="slide">
+        <div>
+            <h2 class="section-title">✨ Content Thinking & Trend Observation</h2>
+            <div class="thinking-layout">
+                <div class="quote-block">
+                    <div class="quote-en">
+                        Tools keep changing, but people’s love for a good story stays the same. To me, AI content marketing isn't about replacing creators with automated prompts; it's about utilizing technology as a lever to eliminate communication borders.
+                    </div>
+                    <div class="quote-zh">
+                        工具在变，但人对好故事的渴望从未改变。在我看来，AI 营销的本质并不是用冰冷的指令代替创作，而是借助技术的杠杆，让内容的跨文化传播毫无边界。
+                    </div>
+                </div>
+
+                <div class="quote-block" style="margin-bottom:0;">
+                    <div class="quote-en" style="font-size: 15px; font-weight:500; color:#515154;">
+                        I am still on a journey of exploring the frontiers of AIGC global growth. I look forward to joining an imaginative team, using localized insights to bring stories that truly connect with audiences worldwide.
+                    </div>
+                    <div class="quote-zh" style="font-size: 13px; color:#86868b;">
+                        在 AIGC 全球增长的广阔浪潮里，我深知自己依然是一个在前沿探索的实践者。我期待能与充满想象力的团队同行，用敏锐的本地化视点，将真正触动人心的优质内容带给全球用户。
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <div class="footer-left"><strong>Miao Yazhen</strong> | Portfolio Slides</div>
+            <div class="footer-right">06 // Vision & Thinking</div>
+        </div>
+    </div>
+
+</body>
+</html>
